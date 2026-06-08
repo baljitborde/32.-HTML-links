@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML Links – Year 7 Pre-learning</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+
+input[type="radio"] { position:absolute; opacity:0; width:0; height:0; pointer-events:none; }
+
+label.opt {
+  display:block; font-family:'Lato',sans-serif; font-size:14pt;
+  padding:11px 18px; border:2px solid #d0d0d0; border-radius:6px;
+  background:#ffffff; color:#333333; cursor:pointer; margin-bottom:10px;
+  line-height:1.4; user-select:none; -webkit-user-select:none;
+}
+label.opt:hover { background:#e3f2fd; border-color:#007BA6; }
+
+label.word-chip {
+  display:inline-block; font-family:'Courier New',Courier,monospace;
+  font-size:13pt; font-weight:700; padding:8px 18px; border:2px solid #d0d0d0;
+  border-radius:6px; background:#ffffff; color:#333333; cursor:pointer;
+  margin:4px 6px 4px 0; line-height:1.4; user-select:none; -webkit-user-select:none;
+}
+label.word-chip:hover { background:#e3f2fd; border-color:#007BA6; }
+
+.fb { display:none; font-family:'Lato',sans-serif; font-size:14pt; line-height:1.65;
+      padding:14px 18px; border-radius:6px; margin-top:14px; }
+.fb-ok  { background:#e8f5e9; color:#1b5e20; border:1px solid #81c784; }
+.fb-bad { background:#ffebee; color:#7f0000; border:1px solid #ef9a9a; }
+.reveal-correct { display:none; }
+
+/* ── Q1 MCQ correct=b ── */
+#q1_a:checked~.qbox1 label.opt,#q1_b:checked~.qbox1 label.opt,
+#q1_c:checked~.qbox1 label.opt,#q1_d:checked~.qbox1 label.opt{pointer-events:none;cursor:default;}
+#q1_b:checked~.qbox1 label[for="q1_b"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q1_b:checked~.qbox1 .fb1-ok{display:block;}
+#q1_a:checked~.qbox1 label[for="q1_a"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q1_a:checked~.qbox1 label[for="q1_b"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q1_a:checked~.qbox1 .fb1-bad{display:block;}
+#q1_c:checked~.qbox1 label[for="q1_c"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q1_c:checked~.qbox1 label[for="q1_b"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q1_c:checked~.qbox1 .fb1-bad2{display:block;}
+#q1_d:checked~.qbox1 label[for="q1_d"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q1_d:checked~.qbox1 label[for="q1_b"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q1_d:checked~.qbox1 .fb1-bad3{display:block;}
+
+/* ── Q2 FITG correct=c (href attribute) ── */
+#q2_a:checked~.qbox2 label.word-chip,#q2_b:checked~.qbox2 label.word-chip,
+#q2_c:checked~.qbox2 label.word-chip,#q2_d:checked~.qbox2 label.word-chip{pointer-events:none;cursor:default;}
+#q2_c:checked~.qbox2 label[for="q2_c"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;}
+#q2_c:checked~.qbox2 .fb2-ok{display:block;}
+#q2_c:checked~.qbox2 .reveal-correct{display:block;}
+#q2_a:checked~.qbox2 label[for="q2_a"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q2_a:checked~.qbox2 label[for="q2_c"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;}
+#q2_a:checked~.qbox2 .fb2-bad{display:block;}
+#q2_b:checked~.qbox2 label[for="q2_b"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q2_b:checked~.qbox2 label[for="q2_c"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;}
+#q2_b:checked~.qbox2 .fb2-bad2{display:block;}
+#q2_d:checked~.qbox2 label[for="q2_d"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q2_d:checked~.qbox2 label[for="q2_c"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;}
+#q2_d:checked~.qbox2 .fb2-bad3{display:block;}
+
+/* ── Q5 MCQ correct=a (external link target) ── */
+#q5_a:checked~.qbox5 label.opt,#q5_b:checked~.qbox5 label.opt,
+#q5_c:checked~.qbox5 label.opt,#q5_d:checked~.qbox5 label.opt{pointer-events:none;cursor:default;}
+#q5_a:checked~.qbox5 label[for="q5_a"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q5_a:checked~.qbox5 .fb5-ok{display:block;}
+#q5_b:checked~.qbox5 label[for="q5_b"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q5_b:checked~.qbox5 label[for="q5_a"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q5_b:checked~.qbox5 .fb5-bad{display:block;}
+#q5_c:checked~.qbox5 label[for="q5_c"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q5_c:checked~.qbox5 label[for="q5_a"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q5_c:checked~.qbox5 .fb5-bad2{display:block;}
+#q5_d:checked~.qbox5 label[for="q5_d"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q5_d:checked~.qbox5 label[for="q5_a"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q5_d:checked~.qbox5 .fb5-bad3{display:block;}
+
+/* ── Q7 FITG correct=b (graphical link wrapping) ── */
+#q7_a:checked~.qbox7 label.word-chip,#q7_b:checked~.qbox7 label.word-chip,
+#q7_c:checked~.qbox7 label.word-chip,#q7_d:checked~.qbox7 label.word-chip{pointer-events:none;cursor:default;}
+#q7_b:checked~.qbox7 label[for="q7_b"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;}
+#q7_b:checked~.qbox7 .fb7-ok{display:block;}
+#q7_b:checked~.qbox7 .reveal-correct{display:block;}
+#q7_a:checked~.qbox7 label[for="q7_a"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q7_a:checked~.qbox7 label[for="q7_b"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;}
+#q7_a:checked~.qbox7 .fb7-bad{display:block;}
+#q7_c:checked~.qbox7 label[for="q7_c"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q7_c:checked~.qbox7 label[for="q7_b"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;}
+#q7_c:checked~.qbox7 .fb7-bad2{display:block;}
+#q7_d:checked~.qbox7 label[for="q7_d"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q7_d:checked~.qbox7 label[for="q7_b"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;}
+#q7_d:checked~.qbox7 .fb7-bad3{display:block;}
+
+/* ── Drag-and-drop styles ── */
+.drag-bank { display:flex; flex-wrap:wrap; gap:8px; padding:14px; background:#f0f8ff;
+             border:2px dashed #b3d4e8; border-radius:6px; min-height:52px; margin-bottom:12px; }
+.drag-chip  { font-family:'Courier New',Courier,monospace; font-size:12pt; font-weight:700;
+              padding:7px 16px; border:2px solid #007BA6; border-radius:6px; background:#e3f2fd;
+              color:#007BA6; cursor:grab; user-select:none; -webkit-user-select:none; }
+.drag-chip:active { cursor:grabbing; opacity:0.7; }
+.drop-zone  { display:inline-block; min-width:120px; padding:5px 10px; border-bottom:3px solid #007BA6;
+              background:#fafafa; font-family:'Courier New',Courier,monospace; font-size:12pt;
+              color:#C62828; font-weight:700; vertical-align:bottom; text-align:center;
+              min-height:30px; line-height:1.6; }
+.drop-zone.drag-over { background:#e3f2fd; border-color:#C62828; }
+.drop-zone.correct   { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+.drop-zone.wrong     { background:#ffebee; border-color:#C62828; color:#7f0000; }
+.drag-btn  { display:inline-block; font-family:'Lato',sans-serif; font-size:12pt; font-weight:700;
+             padding:8px 20px; border:2px solid #007BA6; border-radius:6px; background:#007BA6;
+             color:#fff; cursor:pointer; margin-top:10px; }
+.drag-btn:hover { background:#005f80; }
+.drag-result { display:none; font-family:'Lato',sans-serif; font-size:14pt; line-height:1.65;
+               padding:14px 18px; border-radius:6px; margin-top:12px; }
+
+/* ── Match activity styles ── */
+.match-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:10px 0; }
+.match-term { font-family:'Courier New',Courier,monospace; font-size:12pt; font-weight:700;
+              padding:10px 14px; background:#1e1e2e; border-radius:6px; color:#cdd6f4; }
+.match-select { font-family:'Lato',sans-serif; font-size:12pt; padding:9px 10px;
+                border:2px solid #d0d0d0; border-radius:6px; background:#ffffff;
+                color:#333333; cursor:pointer; width:100%; }
+.match-select:focus { outline:none; border-color:#007BA6; }
+.match-row.correct .match-select { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+.match-row.wrong   .match-select { background:#ffebee; border-color:#C62828; color:#7f0000; }
+.match-btn { display:inline-block; font-family:'Lato',sans-serif; font-size:12pt; font-weight:700;
+             padding:8px 20px; border:2px solid #007BA6; border-radius:6px; background:#007BA6;
+             color:#fff; cursor:pointer; margin-top:10px; }
+.match-btn:hover { background:#005f80; }
+.match-result { display:none; font-family:'Lato',sans-serif; font-size:14pt; line-height:1.65;
+                padding:14px 18px; border-radius:6px; margin-top:12px; }
+
+
+/* Q8 MCQ correct=c (spot errors) */
+#q8_a:checked~.qbox8 label.opt,#q8_b:checked~.qbox8 label.opt,
+#q8_c:checked~.qbox8 label.opt,#q8_d:checked~.qbox8 label.opt{pointer-events:none;cursor:default;}
+#q8_c:checked~.qbox8 label[for="q8_c"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q8_c:checked~.qbox8 .fb8-ok{display:block;}
+#q8_a:checked~.qbox8 label[for="q8_a"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q8_a:checked~.qbox8 label[for="q8_c"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q8_a:checked~.qbox8 .fb8-bad{display:block;}
+#q8_b:checked~.qbox8 label[for="q8_b"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q8_b:checked~.qbox8 label[for="q8_c"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q8_b:checked~.qbox8 .fb8-bad2{display:block;}
+#q8_d:checked~.qbox8 label[for="q8_d"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q8_d:checked~.qbox8 label[for="q8_c"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q8_d:checked~.qbox8 .fb8-bad3{display:block;}
+
+</style>
+</head>
+<body style="margin:0;padding:0;background:#f5f5f5;font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;">
+<div style="max-width:900px;margin:0 auto;padding:0 0 60px;">
+
+<!-- TITLE BANNER -->
+<div style="background:#007BA6;padding:32px 40px 28px;">
+  <div style="font-family:'Lato',sans-serif;font-size:24pt;font-weight:700;color:#ffffff;margin:0 0 6px;">HTML Links</div>
+  <div style="font-family:'Lato',sans-serif;font-size:14pt;color:rgba(255,255,255,0.88);">Pre-learning &nbsp;|&nbsp; Year 7 Computer Science</div>
+  <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;">
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; 15 minutes</span>
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; 4 sections</span>
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; 8 interactive activities</span>
+  </div>
+</div>
+
+<!-- CONTENTS -->
+<div style="background:#ffffff;border-bottom:1px solid #d0d0d0;padding:20px 40px;">
+  <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px;">Contents</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;">
+    <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div>What is a Link?</div>
+    <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div>Internal Links</div>
+    <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</div>External Links</div>
+    <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">4</div>Graphical Links</div>
+    <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">&#10003;</div>Summary</div>
+  </div>
+</div>
+
+<div style="padding:40px 40px 0;">
+
+<!-- ============================================================
+     SECTION 1 — WHAT IS A LINK?
+============================================================ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">What is a Link?</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9679; ~4 minutes</div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0 0 12px;">A <strong style="color:#C62828;">hyperlink</strong> (or just <strong>link</strong>) is clickable text or an image that takes the user to another location when clicked. Links are what connect web pages together &mdash; they are the reason the internet feels like a web rather than isolated pages.</p>
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;">In HTML, links are created using the <strong style="color:#C62828;"><code style="font-family:'Courier New',monospace;">&lt;a&gt;</code></strong> tag (short for <strong>anchor</strong>). The destination is given in the <strong style="color:#C62828;"><code style="font-family:'Courier New',monospace;">href</code></strong> attribute (short for <strong>hypertext reference</strong>).</p>
+  </div>
+
+  <div style="border-left:4px solid #007BA6;background:#e3f2fd;padding:14px 18px;border-radius:0 6px 6px 0;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">&#128161; Think of it this way</div>
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#0d47a1;line-height:1.6;margin:0;">An anchor tag is like a <strong>door</strong> in a building. The <code style="font-family:'Courier New',monospace;">href</code> is the address written on the door telling you where it leads. The text between the tags is the <strong>door handle</strong> &mdash; the bit the visitor actually clicks.</p>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;">Anatomy of a link tag</div>
+    <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;overflow-x:auto;margin-bottom:14px;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:13pt;line-height:2;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;a</span> <span style="color:#a6e3a1;">href</span>=<span style="color:#fab387;">"page2.html"</span><span style="color:#89b4fa;">&gt;</span><span style="color:#cdd6f4;">Click here to visit Page 2</span><span style="color:#89b4fa;">&lt;/a&gt;</span></code>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+      <div style="background:#f5f5f5;border-radius:6px;padding:12px 16px;border-left:3px solid #C62828;"><div style="font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#C62828;margin-bottom:4px;">&lt;a&gt; ... &lt;/a&gt;</div><div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333;">The <strong>anchor tag</strong> &mdash; unlike &lt;img&gt;, it <em>does</em> need a closing tag</div></div>
+      <div style="background:#f5f5f5;border-radius:6px;padding:12px 16px;border-left:3px solid #007BA6;"><div style="font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#007BA6;margin-bottom:4px;">href="..."</div><div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333;">The <strong>destination</strong> &mdash; where the link goes when clicked</div></div>
+      <div style="background:#f5f5f5;border-radius:6px;padding:12px 16px;border-left:3px solid #388e3c;"><div style="font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#388e3c;margin-bottom:4px;">Click here...</div><div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333;">The <strong>link text</strong> &mdash; this is what the visitor sees and clicks on the page</div></div>
+    </div>
+  </div>
+
+  <!-- ACTIVITY 1: Match the definition (JavaScript dropdown) -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#8644; Match the definition</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:6px;line-height:1.5;">Match each HTML term on the left to its correct definition on the right.</div>
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555555;margin-bottom:14px;">Use the dropdown next to each term to select the correct definition.</div>
+
+    <div id="match1">
+      <div class="match-row" id="mr1" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;align-items:center;">
+        <div class="match-term">&lt;a&gt; tag</div>
+        <select class="match-select" data-answer="2">
+          <option value="">-- choose definition --</option>
+          <option value="1">The filename or web address the link goes to</option>
+          <option value="2">The HTML tag used to create a hyperlink</option>
+          <option value="3">The visible clickable text the user sees</option>
+          <option value="4">Short for hypertext reference</option>
+        </select>
+      </div>
+      <div class="match-row" id="mr2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;align-items:center;">
+        <div class="match-term">href</div>
+        <select class="match-select" data-answer="4">
+          <option value="">-- choose definition --</option>
+          <option value="1">The filename or web address the link goes to</option>
+          <option value="2">The HTML tag used to create a hyperlink</option>
+          <option value="3">The visible clickable text the user sees</option>
+          <option value="4">Short for hypertext reference</option>
+        </select>
+      </div>
+      <div class="match-row" id="mr3" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;align-items:center;">
+        <div class="match-term">href value</div>
+        <select class="match-select" data-answer="1">
+          <option value="">-- choose definition --</option>
+          <option value="1">The filename or web address the link goes to</option>
+          <option value="2">The HTML tag used to create a hyperlink</option>
+          <option value="3">The visible clickable text the user sees</option>
+          <option value="4">Short for hypertext reference</option>
+        </select>
+      </div>
+      <div class="match-row" id="mr4" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;align-items:center;">
+        <div class="match-term">link text</div>
+        <select class="match-select" data-answer="3">
+          <option value="">-- choose definition --</option>
+          <option value="1">The filename or web address the link goes to</option>
+          <option value="2">The HTML tag used to create a hyperlink</option>
+          <option value="3">The visible clickable text the user sees</option>
+          <option value="4">Short for hypertext reference</option>
+        </select>
+      </div>
+      <button class="match-btn" onclick="checkMatch1()">&#10003; Check answers</button>
+      <div class="match-result" id="match1-result"></div>
+    </div>
+  </div>
+
+  <!-- Q1 MCQ -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Check your understanding</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:14px;line-height:1.5;">Which tag is used to create a hyperlink in HTML?</div>
+    <input type="radio" id="q1_a" name="q1"><input type="radio" id="q1_b" name="q1"><input type="radio" id="q1_c" name="q1"><input type="radio" id="q1_d" name="q1">
+    <div class="qbox1">
+      <label for="q1_a" class="opt"><code style="font-family:'Courier New',monospace;">&lt;link&gt;</code> &mdash; because it links pages together</label>
+      <label for="q1_b" class="opt"><code style="font-family:'Courier New',monospace;">&lt;a&gt;</code> &mdash; the anchor tag, with the destination in the <code style="font-family:'Courier New',monospace;">href</code> attribute</label>
+      <label for="q1_c" class="opt"><code style="font-family:'Courier New',monospace;">&lt;href&gt;</code> &mdash; because href stands for hypertext reference</label>
+      <label for="q1_d" class="opt"><code style="font-family:'Courier New',monospace;">&lt;url&gt;</code> &mdash; because a link contains a URL address</label>
+      <div class="fb fb-ok fb1-ok">&#10003; Correct! The <code style="font-family:'Courier New',monospace;">&lt;a&gt;</code> tag creates hyperlinks. The <strong>a</strong> stands for <strong>anchor</strong>. The destination URL or filename goes inside the <code style="font-family:'Courier New',monospace;">href</code> attribute, and the clickable text goes between the opening and closing tags.</div>
+      <div class="fb fb-bad fb1-bad">&#10007; <code style="font-family:'Courier New',monospace;">&lt;link&gt;</code> is a different HTML tag &mdash; it connects external files like CSS stylesheets to a page and sits in the <code style="font-family:'Courier New',monospace;">&lt;head&gt;</code>. It does not create clickable hyperlinks. The correct tag is <code style="font-family:'Courier New',monospace;">&lt;a&gt;</code>.</div>
+      <div class="fb fb-bad fb1-bad2">&#10007; <code style="font-family:'Courier New',monospace;">href</code> is an <em>attribute</em> that goes inside the <code style="font-family:'Courier New',monospace;">&lt;a&gt;</code> tag &mdash; it is not a tag itself. You never write <code style="font-family:'Courier New',monospace;">&lt;href&gt;</code>. The tag that creates the link is <code style="font-family:'Courier New',monospace;">&lt;a&gt;</code>.</div>
+      <div class="fb fb-bad fb1-bad3">&#10007; <code style="font-family:'Courier New',monospace;">&lt;url&gt;</code> is not a valid HTML tag. The correct tag is <code style="font-family:'Courier New',monospace;">&lt;a&gt;</code> (anchor), and the web address goes in the <code style="font-family:'Courier New',monospace;">href</code> attribute.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 2 — INTERNAL LINKS
+============================================================ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">Internal Links</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9679; ~4 minutes</div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0 0 12px;">An <strong style="color:#C62828;">internal link</strong> connects pages that are <strong>within the same website</strong>. Because the files are in the same folder, you only need to use the <strong>filename</strong> as the <code style="font-family:'Courier New',monospace;">href</code> value &mdash; no full web address needed.</p>
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;">Think of a school website: the Home page, the About page and the Contact page are all internal links to each other, because they all live inside the same website folder.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0;">
+    <div>
+      <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">HTML Code</div>
+      <div style="background:#1e1e2e;border-radius:6px;padding:14px 18px;overflow-x:auto;height:100%;">
+        <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:2;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#6c7086;">&lt;!-- Link to another page in same folder --&gt;</span>
+<span style="color:#89b4fa;">&lt;a</span> <span style="color:#a6e3a1;">href</span>=<span style="color:#fab387;">"about.html"</span><span style="color:#89b4fa;">&gt;</span>About Us<span style="color:#89b4fa;">&lt;/a&gt;</span>
+<span style="color:#89b4fa;">&lt;a</span> <span style="color:#a6e3a1;">href</span>=<span style="color:#fab387;">"contact.html"</span><span style="color:#89b4fa;">&gt;</span>Contact<span style="color:#89b4fa;">&lt;/a&gt;</span>
+<span style="color:#89b4fa;">&lt;a</span> <span style="color:#a6e3a1;">href</span>=<span style="color:#fab387;">"gallery.html"</span><span style="color:#89b4fa;">&gt;</span>Gallery<span style="color:#89b4fa;">&lt;/a&gt;</span></code>
+      </div>
+    </div>
+    <div>
+      <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">What the browser shows</div>
+      <div style="background:#ffffff;border:2px solid #d0d0d0;border-radius:6px;padding:16px 20px;height:calc(100% - 36px);">
+        <p style="font-family:'Lato',sans-serif;font-size:13pt;color:#333;margin:0 0 10px;">The visitor sees three clickable links:</p>
+        <p style="font-family:'Lato',sans-serif;font-size:14pt;margin:6px 0;"><span style="color:#0000EE;text-decoration:underline;cursor:pointer;">About Us</span></p>
+        <p style="font-family:'Lato',sans-serif;font-size:14pt;margin:6px 0;"><span style="color:#0000EE;text-decoration:underline;cursor:pointer;">Contact</span></p>
+        <p style="font-family:'Lato',sans-serif;font-size:14pt;margin:6px 0;"><span style="color:#0000EE;text-decoration:underline;cursor:pointer;">Gallery</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;">Key facts about internal links</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div style="background:#f5f5f5;border-radius:6px;padding:12px 16px;"><div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:#007BA6;margin-bottom:4px;">href value</div><div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;">Just the <strong>filename</strong> &mdash; e.g. <code style="font-family:'Courier New',monospace;">"about.html"</code>. No <code style="font-family:'Courier New',monospace;">https://</code> needed</div></div>
+      <div style="background:#f5f5f5;border-radius:6px;padding:12px 16px;"><div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:#007BA6;margin-bottom:4px;">Same folder</div><div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;">The destination file must be saved in the <strong>same folder</strong> as your HTML file</div></div>
+      <div style="background:#f5f5f5;border-radius:6px;padding:12px 16px;"><div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:#007BA6;margin-bottom:4px;">Case-sensitive</div><div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;">Filenames must match <strong>exactly</strong> &mdash; <code style="font-family:'Courier New',monospace;">About.html</code> and <code style="font-family:'Courier New',monospace;">about.html</code> are different</div></div>
+      <div style="background:#f5f5f5;border-radius:6px;padding:12px 16px;"><div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:#007BA6;margin-bottom:4px;">Closing tag required</div><div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;">Unlike <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code>, the <code style="font-family:'Courier New',monospace;">&lt;a&gt;</code> tag always needs <code style="font-family:'Courier New',monospace;">&lt;/a&gt;</code> at the end</div></div>
+    </div>
+  </div>
+
+  <!-- ACTIVITY 2: Drag-and-drop fill the code -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#9707; Drag &amp; drop &mdash; build the link</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:6px;line-height:1.5;">Drag the correct pieces into the gaps to build a working internal link to <code style="font-family:'Courier New',monospace;background:#f0f0f0;padding:1px 6px;border-radius:3px;">gallery.html</code> with the text &ldquo;View Gallery&rdquo;.</div>
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555555;margin-bottom:12px;">Drag from the bank below into each gap in the code.</div>
+
+    <div class="drag-bank" id="bank-s2">
+      <div class="drag-chip" draggable="true" id="dc-href">href</div>
+      <div class="drag-chip" draggable="true" id="dc-gallery">gallery.html</div>
+      <div class="drag-chip" draggable="true" id="dc-viewgal">View Gallery</div>
+      <div class="drag-chip" draggable="true" id="dc-src">src</div>
+      <div class="drag-chip" draggable="true" id="dc-index">index.html</div>
+    </div>
+
+    <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;overflow-x:auto;font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:2.2;color:#cdd6f4;white-space:nowrap;">
+      <span style="color:#89b4fa;">&lt;a</span> <span id="dz1" class="drop-zone" title="attribute name">_____</span>=<span style="color:#fab387;">"</span><span id="dz2" class="drop-zone" style="color:#fab387;" title="filename">_________</span><span style="color:#fab387;">"</span><span style="color:#89b4fa;">&gt;</span><span id="dz3" class="drop-zone" title="link text">__________</span><span style="color:#89b4fa;">&lt;/a&gt;</span>
+    </div>
+
+    <button class="drag-btn" onclick="checkDrag2()">&#10003; Check my answer</button>
+    <div class="drag-result" id="drag2-result"></div>
+  </div>
+
+  <!-- Q2 FITG -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#9998; Fill in the gap</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:16px;line-height:1.5;">A student wants to link to a page called <code style="font-family:'Courier New',monospace;background:#f0f0f0;padding:1px 6px;border-radius:3px;">contact.html</code> in the same folder. Which attribute name belongs in the gap?</div>
+    <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;margin-bottom:16px;overflow-x:auto;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:13pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;a</span> <span style="background:#3d3d5c;padding:2px 8px;border-radius:4px;color:#fab387;font-weight:700;">&#9744; &nbsp;&nbsp;&nbsp;</span>=<span style="color:#fab387;">"contact.html"</span><span style="color:#89b4fa;">&gt;</span>Contact Us<span style="color:#89b4fa;">&lt;/a&gt;</span></code>
+    </div>
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555555;margin-bottom:10px;">Choose the correct attribute name:</div>
+    <input type="radio" id="q2_a" name="q2"><input type="radio" id="q2_b" name="q2"><input type="radio" id="q2_c" name="q2"><input type="radio" id="q2_d" name="q2">
+    <div class="qbox2">
+      <label for="q2_a" class="word-chip">src</label>
+      <label for="q2_b" class="word-chip">link</label>
+      <label for="q2_c" class="word-chip">href</label>
+      <label for="q2_d" class="word-chip">url</label>
+      <div class="fb fb-ok fb2-ok">
+        &#10003; Correct! <code style="font-family:'Courier New',monospace;">href</code> stands for <strong>hypertext reference</strong> &mdash; it holds the destination of the link. For an internal link, you just put the filename as the value.
+        <div class="reveal-correct">
+          <div style="background:#1e1e2e;border-radius:6px;padding:14px 18px;margin-top:10px;overflow-x:auto;">
+            <code style="font-family:'Courier New',Courier,monospace;font-size:13pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;a</span> <span style="color:#a6e3a1;">href</span>=<span style="color:#fab387;">"contact.html"</span><span style="color:#89b4fa;">&gt;</span>Contact Us<span style="color:#89b4fa;">&lt;/a&gt;</span></code>
+          </div>
+        </div>
+      </div>
+      <div class="fb fb-bad fb2-bad">&#10007; <code style="font-family:'Courier New',monospace;">src</code> is used in the <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> tag to point to an image file. For links, the correct attribute is <code style="font-family:'Courier New',monospace;">href</code>.</div>
+      <div class="fb fb-bad fb2-bad2">&#10007; <code style="font-family:'Courier New',monospace;">link</code> is not a valid attribute of the <code style="font-family:'Courier New',monospace;">&lt;a&gt;</code> tag. The attribute that holds the destination is <code style="font-family:'Courier New',monospace;">href</code>.</div>
+      <div class="fb fb-bad fb2-bad3">&#10007; <code style="font-family:'Courier New',monospace;">url</code> is not a valid HTML attribute. The correct attribute name is <code style="font-family:'Courier New',monospace;">href</code> &mdash; short for hypertext reference.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 3 — EXTERNAL LINKS
+============================================================ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">External Links</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9679; ~4 minutes</div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0 0 12px;">An <strong style="color:#C62828;">external link</strong> connects your page to a <strong>completely different website</strong>. Because the page lives on another server, you must use the <strong>full URL</strong> including <code style="font-family:'Courier New',monospace;">https://</code> as the <code style="font-family:'Courier New',monospace;">href</code> value.</p>
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;">You can also add the <strong style="color:#C62828;"><code style="font-family:'Courier New',monospace;">target="_blank"</code></strong> attribute to make the link open in a <strong>new browser tab</strong> rather than replacing the current page &mdash; very common for external links.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0;">
+    <div>
+      <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">Without target (same tab)</div>
+      <div style="background:#1e1e2e;border-radius:6px;padding:14px 18px;overflow-x:auto;">
+        <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:2;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;a</span> <span style="color:#a6e3a1;">href</span>=<span style="color:#fab387;">"https://www.bbc.co.uk"</span><span style="color:#89b4fa;">&gt;</span>
+  BBC News
+<span style="color:#89b4fa;">&lt;/a&gt;</span></code>
+      </div>
+      <div style="background:#fff3e0;border:1px solid #ffcc80;border-radius:6px;padding:10px 14px;margin-top:8px;font-family:'Lato',sans-serif;font-size:13pt;color:#e65100;">Replaces the current page when clicked</div>
+    </div>
+    <div>
+      <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">With target="_blank" (new tab)</div>
+      <div style="background:#1e1e2e;border-radius:6px;padding:14px 18px;overflow-x:auto;">
+        <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:2;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;a</span> <span style="color:#a6e3a1;">href</span>=<span style="color:#fab387;">"https://www.bbc.co.uk"</span>
+   <span style="color:#a6e3a1;">target</span>=<span style="color:#fab387;">"_blank"</span><span style="color:#89b4fa;">&gt;</span>
+  BBC News
+<span style="color:#89b4fa;">&lt;/a&gt;</span></code>
+      </div>
+      <div style="background:#e8f5e9;border:1px solid #81c784;border-radius:6px;padding:10px 14px;margin-top:8px;font-family:'Lato',sans-serif;font-size:13pt;color:#1b5e20;">Opens in a new browser tab &mdash; visitor stays on your site too</div>
+    </div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;">Internal vs External &mdash; at a glance</div>
+    <div style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;font-family:'Lato',sans-serif;font-size:13pt;">
+        <thead><tr>
+          <th style="background:#007BA6;color:#fff;padding:9px 14px;text-align:left;border:1px solid #007BA6;">Feature</th>
+          <th style="background:#007BA6;color:#fff;padding:9px 14px;text-align:left;border:1px solid #007BA6;">Internal link</th>
+          <th style="background:#007BA6;color:#fff;padding:9px 14px;text-align:left;border:1px solid #007BA6;">External link</th>
+        </tr></thead>
+        <tbody>
+          <tr><td style="padding:8px 14px;border:1px solid #d0d0d0;font-weight:700;">Destination</td><td style="padding:8px 14px;border:1px solid #d0d0d0;">Same website</td><td style="padding:8px 14px;border:1px solid #d0d0d0;">Different website</td></tr>
+          <tr style="background:#f9f9f9;"><td style="padding:8px 14px;border:1px solid #d0d0d0;font-weight:700;">href value</td><td style="padding:8px 14px;border:1px solid #d0d0d0;"><code style="font-family:'Courier New',monospace;">about.html</code></td><td style="padding:8px 14px;border:1px solid #d0d0d0;"><code style="font-family:'Courier New',monospace;">https://www.example.com</code></td></tr>
+          <tr><td style="padding:8px 14px;border:1px solid #d0d0d0;font-weight:700;">Needs https://</td><td style="padding:8px 14px;border:1px solid #d0d0d0;">No</td><td style="padding:8px 14px;border:1px solid #d0d0d0;">Yes &mdash; always</td></tr>
+          <tr style="background:#f9f9f9;"><td style="padding:8px 14px;border:1px solid #d0d0d0;font-weight:700;">target="_blank"</td><td style="padding:8px 14px;border:1px solid #d0d0d0;">Not usually needed</td><td style="padding:8px 14px;border:1px solid #d0d0d0;">Often used to open new tab</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ACTIVITY 3: Sort it out — drag chips to internal / external columns -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#9707; Sort it out &mdash; internal or external?</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:6px;line-height:1.5;">Drag each <code style="font-family:'Courier New',monospace;">href</code> value into the correct column &mdash; Internal Link or External Link.</div>
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555555;margin-bottom:12px;">Drag from the bank in the middle into the correct drop zone below it.</div>
+
+    <div class="drag-bank" id="bank-sort" style="justify-content:center;">
+      <div class="drag-chip" draggable="true" id="sdc1">home.html</div>
+      <div class="drag-chip" draggable="true" id="sdc2">https://www.google.com</div>
+      <div class="drag-chip" draggable="true" id="sdc3">menu.html</div>
+      <div class="drag-chip" draggable="true" id="sdc4">https://www.bbc.co.uk</div>
+      <div class="drag-chip" draggable="true" id="sdc5">contact.html</div>
+      <div class="drag-chip" draggable="true" id="sdc6">https://www.youtube.com</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px;">
+      <div>
+        <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;margin-bottom:6px;text-align:center;">&#128196; Internal Links</div>
+        <div id="sort-internal" class="drag-bank" style="min-height:90px;flex-direction:column;gap:6px;background:#e3f2fd;border-color:#007BA6;"></div>
+      </div>
+      <div>
+        <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#C62828;margin-bottom:6px;text-align:center;">&#127760; External Links</div>
+        <div id="sort-external" class="drag-bank" style="min-height:90px;flex-direction:column;gap:6px;background:#ffebee;border-color:#C62828;"></div>
+      </div>
+    </div>
+
+    <button class="drag-btn" onclick="checkSort3()">&#10003; Check my sorting</button>
+    <div class="drag-result" id="sort3-result"></div>
+  </div>
+
+  <!-- Q5 MCQ -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Check your understanding</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:14px;line-height:1.5;">A student wants an external link to open in a <strong>new browser tab</strong>. Which attribute should they add?</div>
+    <input type="radio" id="q5_a" name="q5"><input type="radio" id="q5_b" name="q5"><input type="radio" id="q5_c" name="q5"><input type="radio" id="q5_d" name="q5">
+    <div class="qbox5">
+      <label for="q5_a" class="opt"><code style="font-family:'Courier New',monospace;">target="_blank"</code> &mdash; this tells the browser to open the link in a new tab</label>
+      <label for="q5_b" class="opt"><code style="font-family:'Courier New',monospace;">newtab="true"</code> &mdash; this switches on new-tab mode</label>
+      <label for="q5_c" class="opt"><code style="font-family:'Courier New',monospace;">open="_blank"</code> &mdash; blank means new and open means a tab</label>
+      <label for="q5_d" class="opt"><code style="font-family:'Courier New',monospace;">window="new"</code> &mdash; this tells the browser to open a new window</label>
+      <div class="fb fb-ok fb5-ok">&#10003; Correct! <code style="font-family:'Courier New',monospace;">target="_blank"</code> is the standard attribute that tells the browser to open the link in a <strong>new tab</strong>. The value <code style="font-family:'Courier New',monospace;">"_blank"</code> is a special keyword that always means &ldquo;open in a new browsing context&rdquo;.</div>
+      <div class="fb fb-bad fb5-bad">&#10007; <code style="font-family:'Courier New',monospace;">newtab="true"</code> is not valid HTML &mdash; it does not exist. The correct attribute to open a link in a new tab is <code style="font-family:'Courier New',monospace;">target="_blank"</code>.</div>
+      <div class="fb fb-bad fb5-bad2">&#10007; <code style="font-family:'Courier New',monospace;">open="_blank"</code> is not a valid HTML attribute. The only valid one here is <code style="font-family:'Courier New',monospace;">target="_blank"</code>. Remember: the attribute name is <strong>target</strong>, not open.</div>
+      <div class="fb fb-bad fb5-bad3">&#10007; <code style="font-family:'Courier New',monospace;">window="new"</code> is not valid HTML. The correct attribute is <code style="font-family:'Courier New',monospace;">target="_blank"</code>, and the value must be exactly <code style="font-family:'Courier New',monospace;">"_blank"</code> (with an underscore).</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 4 — GRAPHICAL LINKS
+============================================================ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">4</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">Graphical Links</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9679; ~3 minutes</div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0 0 12px;">A <strong style="color:#C62828;">graphical link</strong> is a link where the user clicks an <strong>image</strong> instead of text. You create one by <strong>nesting an <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> tag inside an <code style="font-family:'Courier New',monospace;">&lt;a&gt;</code> tag</strong>. When the visitor clicks the image, they are taken to the <code style="font-family:'Courier New',monospace;">href</code> destination.</p>
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;">You see graphical links everywhere &mdash; company logos that take you back to the homepage, product images that open a detail page, or clickable banner advertisements.</p>
+  </div>
+
+  <div style="border-left:4px solid #007BA6;background:#e3f2fd;padding:14px 18px;border-radius:0 6px 6px 0;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">&#128161; The nesting rule</div>
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#0d47a1;line-height:1.6;margin:0;">Anything placed <strong>between</strong> <code style="font-family:'Courier New',monospace;">&lt;a&gt;</code> and <code style="font-family:'Courier New',monospace;">&lt;/a&gt;</code> becomes clickable. Normally that is text, but it can also be an image. The <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> tag sits <em>inside</em> the anchor tag, making the whole image a link.</p>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;">Text link vs Graphical link &mdash; side by side</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div>
+        <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">Text link</div>
+        <div style="background:#1e1e2e;border-radius:6px;padding:14px 18px;overflow-x:auto;margin-bottom:8px;">
+          <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:2;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;a</span> <span style="color:#a6e3a1;">href</span>=<span style="color:#fab387;">"home.html"</span><span style="color:#89b4fa;">&gt;</span>
+  Home
+<span style="color:#89b4fa;">&lt;/a&gt;</span></code>
+        </div>
+        <div style="background:#ffffff;border:2px solid #d0d0d0;border-radius:6px;padding:12px 16px;font-family:'Lato',sans-serif;font-size:14pt;">
+          <span style="color:#0000EE;text-decoration:underline;cursor:pointer;">Home</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">Graphical link</div>
+        <div style="background:#1e1e2e;border-radius:6px;padding:14px 18px;overflow-x:auto;margin-bottom:8px;">
+          <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:2;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;a</span> <span style="color:#a6e3a1;">href</span>=<span style="color:#fab387;">"home.html"</span><span style="color:#89b4fa;">&gt;</span>
+  <span style="color:#89b4fa;">&lt;img</span> <span style="color:#a6e3a1;">src</span>=<span style="color:#fab387;">"logo.png"</span>
+       <span style="color:#a6e3a1;">alt</span>=<span style="color:#fab387;">"Home"</span><span style="color:#89b4fa;">&gt;</span>
+<span style="color:#89b4fa;">&lt;/a&gt;</span></code>
+        </div>
+        <div style="background:#ffffff;border:2px solid #d0d0d0;border-radius:6px;padding:12px 16px;">
+          <div style="width:80px;height:50px;background:#e3f2fd;border:2px solid #007BA6;border-radius:4px;display:flex;align-items:center;justify-content:center;cursor:pointer;">
+            <span style="font-size:22px;">&#127968;</span>
+          </div>
+          <div style="font-family:'Lato',sans-serif;font-size:12pt;color:#555;margin-top:6px;">The whole image is clickable</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIVITY 4: Drag-and-drop build a graphical link -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#9707; Drag &amp; drop &mdash; build a graphical link</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:6px;line-height:1.5;">Drag the pieces into the correct gaps to create a graphical link. The image <code style="font-family:'Courier New',monospace;background:#f0f0f0;padding:1px 5px;border-radius:3px;">logo.png</code> should link to <code style="font-family:'Courier New',monospace;background:#f0f0f0;padding:1px 5px;border-radius:3px;">home.html</code>.</div>
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555555;margin-bottom:12px;">Drag from the bank below into each numbered gap.</div>
+
+    <div class="drag-bank" id="bank-gfx">
+      <div class="drag-chip" draggable="true" id="gdc-a">&lt;a&gt;</div>
+      <div class="drag-chip" draggable="true" id="gdc-home">home.html</div>
+      <div class="drag-chip" draggable="true" id="gdc-img">&lt;img&gt;</div>
+      <div class="drag-chip" draggable="true" id="gdc-logo">logo.png</div>
+      <div class="drag-chip" draggable="true" id="gdc-slasha">&lt;/a&gt;</div>
+      <div class="drag-chip" draggable="true" id="gdc-p">&lt;p&gt;</div>
+    </div>
+
+    <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;overflow-x:auto;font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:2.4;color:#cdd6f4;">
+      <span id="gdz1" class="drop-zone" title="opening tag of the link">_____</span> <span style="color:#a6e3a1;">href</span>=<span style="color:#fab387;">"<span id="gdz2" class="drop-zone" style="color:#fab387;" title="destination filename">_________</span>"</span>&gt;<br>&nbsp;&nbsp;<span id="gdz3" class="drop-zone" title="image tag">_____</span> <span style="color:#a6e3a1;">src</span>=<span style="color:#fab387;">"<span id="gdz4" class="drop-zone" style="color:#fab387;" title="image filename">________</span>"</span> <span style="color:#a6e3a1;">alt</span>=<span style="color:#fab387;">"logo"</span>&gt;<br><span id="gdz5" class="drop-zone" title="closing tag for the link">______</span>
+    </div>
+
+    <button class="drag-btn" onclick="checkGfx4()">&#10003; Check my answer</button>
+    <div class="drag-result" id="gfx4-result"></div>
+  </div>
+
+  <!-- Q7 FITG -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#9998; Fill in the gap</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:16px;line-height:1.5;">To create a graphical link, where must the <code style="font-family:'Courier New',monospace;background:#f0f0f0;padding:1px 6px;border-radius:3px;">&lt;img&gt;</code> tag be placed?</div>
+    <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;margin-bottom:16px;overflow-x:auto;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:13pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;a</span> <span style="color:#a6e3a1;">href</span>=<span style="color:#fab387;">"home.html"</span><span style="color:#89b4fa;">&gt;</span>
+  <span style="background:#3d3d5c;padding:2px 8px;border-radius:4px;color:#fab387;font-weight:700;">&#9744; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span style="color:#89b4fa;">&lt;/a&gt;</span></code>
+    </div>
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555555;margin-bottom:10px;">Choose the correct code for the gap:</div>
+    <input type="radio" id="q7_a" name="q7"><input type="radio" id="q7_b" name="q7"><input type="radio" id="q7_c" name="q7"><input type="radio" id="q7_d" name="q7">
+    <div class="qbox7">
+      <label for="q7_a" class="word-chip">&lt;img src="logo.png"&gt; after &lt;/a&gt;</label>
+      <label for="q7_b" class="word-chip">&lt;img src="logo.png" alt="logo"&gt; inside the &lt;a&gt; tags</label>
+      <label for="q7_c" class="word-chip">&lt;img href="logo.png" alt="logo"&gt;</label>
+      <label for="q7_d" class="word-chip">&lt;a src="logo.png"&gt;</label>
+      <div class="fb fb-ok fb7-ok">
+        &#10003; Correct! The <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> tag must be placed <strong>inside</strong> (nested between) the <code style="font-family:'Courier New',monospace;">&lt;a&gt;</code> and <code style="font-family:'Courier New',monospace;">&lt;/a&gt;</code> tags. The browser then makes the entire image clickable. Always include an <code style="font-family:'Courier New',monospace;">alt</code> attribute on the image too.
+        <div class="reveal-correct">
+          <div style="background:#1e1e2e;border-radius:6px;padding:14px 18px;margin-top:10px;overflow-x:auto;">
+            <code style="font-family:'Courier New',Courier,monospace;font-size:13pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;a</span> <span style="color:#a6e3a1;">href</span>=<span style="color:#fab387;">"home.html"</span><span style="color:#89b4fa;">&gt;</span>
+  <span style="color:#89b4fa;">&lt;img</span> <span style="color:#a6e3a1;">src</span>=<span style="color:#fab387;">"logo.png"</span> <span style="color:#a6e3a1;">alt</span>=<span style="color:#fab387;">"logo"</span><span style="color:#89b4fa;">&gt;</span>
+<span style="color:#89b4fa;">&lt;/a&gt;</span></code>
+          </div>
+        </div>
+      </div>
+      <div class="fb fb-bad fb7-bad">&#10007; Placing the <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> tag <em>after</em> <code style="font-family:'Courier New',monospace;">&lt;/a&gt;</code> means it is outside the link &mdash; the image would display but would not be clickable. The image must go <strong>inside</strong> the anchor tags.</div>
+      <div class="fb fb-bad fb7-bad2">&#10007; Images use <code style="font-family:'Courier New',monospace;">src</code> for their filename, not <code style="font-family:'Courier New',monospace;">href</code>. <code style="font-family:'Courier New',monospace;">href</code> belongs on the <code style="font-family:'Courier New',monospace;">&lt;a&gt;</code> tag. You need: <code style="font-family:'Courier New',monospace;">&lt;img src="logo.png" alt="logo"&gt;</code> placed inside the <code style="font-family:'Courier New',monospace;">&lt;a&gt;</code> tags.</div>
+      <div class="fb fb-bad fb7-bad3">&#10007; The <code style="font-family:'Courier New',monospace;">&lt;a&gt;</code> tag does not have a <code style="font-family:'Courier New',monospace;">src</code> attribute. <code style="font-family:'Courier New',monospace;">src</code> is for images. The anchor tag needs <code style="font-family:'Courier New',monospace;">href</code> for its destination. Then an <code style="font-family:'Courier New',monospace;">&lt;img src="..."&gt;</code> is nested inside it.</div>
+    </div>
+  </div>
+
+  <!-- ACTIVITY 5: Spot the error challenge -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#128269; Spot the errors &nbsp;&#11088; Challenge</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:6px;line-height:1.5;">The code below has <strong>three mistakes</strong> in it. Read carefully and then choose the option that correctly identifies all three errors.</div>
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555555;margin-bottom:12px;">Tip: check the tag names, attribute names, and whether things are in the right place.</div>
+    <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;overflow-x:auto;margin-bottom:14px;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:2.1;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#6c7086;">&lt;!-- A school website navigation --&gt;</span>
+<span style="color:#89b4fa;">&lt;link</span> <span style="color:#a6e3a1;">href</span>=<span style="color:#fab387;">"about.html"</span><span style="color:#89b4fa;">&gt;</span>About Us<span style="color:#89b4fa;">&lt;/link&gt;</span>
+<span style="color:#89b4fa;">&lt;a</span> <span style="color:#a6e3a1;">src</span>=<span style="color:#fab387;">"https://www.bbc.co.uk"</span><span style="color:#89b4fa;">&gt;</span>BBC<span style="color:#89b4fa;">&lt;/a&gt;</span>
+<span style="color:#89b4fa;">&lt;a</span> <span style="color:#a6e3a1;">href</span>=<span style="color:#fab387;">"home.html"</span><span style="color:#89b4fa;">&gt;</span>
+    <span style="color:#89b4fa;">&lt;img</span> <span style="color:#a6e3a1;">href</span>=<span style="color:#fab387;">"logo.png"</span> <span style="color:#a6e3a1;">alt</span>=<span style="color:#fab387;">"logo"</span><span style="color:#89b4fa;">&gt;</span>
+<span style="color:#89b4fa;">&lt;/a&gt;</span></code>
+    </div>
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555555;margin-bottom:10px;">Choose the option that correctly names all three mistakes:</div>
+    <input type="radio" id="q8_a" name="q8"><input type="radio" id="q8_b" name="q8"><input type="radio" id="q8_c" name="q8"><input type="radio" id="q8_d" name="q8">
+    <div class="qbox8" style="/* Q8 challenge correct=c */">
+      <label for="q8_a" class="opt">Line 2 uses <code style="font-family:'Courier New',monospace;">&lt;link&gt;</code> instead of <code style="font-family:'Courier New',monospace;">&lt;a&gt;</code>; Line 3 uses <code style="font-family:'Courier New',monospace;">src</code> instead of <code style="font-family:'Courier New',monospace;">href</code>; Line 5 is missing the <code style="font-family:'Courier New',monospace;">alt</code> attribute</label>
+      <label for="q8_b" class="opt">Line 2 is correct; Line 3 is correct; Line 5 uses <code style="font-family:'Courier New',monospace;">href</code> instead of <code style="font-family:'Courier New',monospace;">src</code> on the image</label>
+      <label for="q8_c" class="opt">Line 2 uses <code style="font-family:'Courier New',monospace;">&lt;link&gt;</code> instead of <code style="font-family:'Courier New',monospace;">&lt;a&gt;</code>; Line 3 uses <code style="font-family:'Courier New',monospace;">src</code> instead of <code style="font-family:'Courier New',monospace;">href</code>; Line 5 uses <code style="font-family:'Courier New',monospace;">href</code> instead of <code style="font-family:'Courier New',monospace;">src</code> on the <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code></label>
+      <label for="q8_d" class="opt">All three lines are correct; the code will work fine as written</label>
+      <div class="fb fb-ok fb8-ok">&#10003; Correct! All three errors identified:
+        <ul style="margin:10px 0 0;padding-left:1.4em;font-family:'Lato',sans-serif;font-size:13pt;color:#1b5e20;line-height:1.8;">
+          <li><strong>Line 2:</strong> <code style="font-family:'Courier New',monospace;">&lt;link&gt;</code> is wrong &mdash; should be <code style="font-family:'Courier New',monospace;">&lt;a&gt;</code>. The <code style="font-family:'Courier New',monospace;">&lt;link&gt;</code> tag connects stylesheets, not web pages.</li>
+          <li><strong>Line 3:</strong> <code style="font-family:'Courier New',monospace;">src</code> is wrong &mdash; should be <code style="font-family:'Courier New',monospace;">href</code>. The <code style="font-family:'Courier New',monospace;">&lt;a&gt;</code> tag takes <code style="font-family:'Courier New',monospace;">href</code> for its destination, not <code style="font-family:'Courier New',monospace;">src</code>.</li>
+          <li><strong>Line 5:</strong> <code style="font-family:'Courier New',monospace;">href</code> on the <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> is wrong &mdash; should be <code style="font-family:'Courier New',monospace;">src</code>. Images use <code style="font-family:'Courier New',monospace;">src</code> for their filename, not <code style="font-family:'Courier New',monospace;">href</code>.</li>
+        </ul>
+      </div>
+      <div class="fb fb-bad fb8-bad">&#10007; You identified two errors correctly (lines 2 and 3) but missed the third. Look at line 5: <code style="font-family:'Courier New',monospace;">&lt;img href="logo.png"&gt;</code> &mdash; images use <code style="font-family:'Courier New',monospace;">src</code> for their filename, not <code style="font-family:'Courier New',monospace;">href</code>. The alt attribute is already there, so that is not the issue.</div>
+      <div class="fb fb-bad fb8-bad2">&#10007; Lines 2 and 3 both contain errors. Line 2 uses <code style="font-family:'Courier New',monospace;">&lt;link&gt;</code> (should be <code style="font-family:'Courier New',monospace;">&lt;a&gt;</code>) and Line 3 uses <code style="font-family:'Courier New',monospace;">src</code> on an anchor tag (should be <code style="font-family:'Courier New',monospace;">href</code>). You found one real error but missed the other two.</div>
+      <div class="fb fb-bad fb8-bad3">&#10007; The code has three mistakes that would stop it working: <code style="font-family:'Courier New',monospace;">&lt;link&gt;</code> instead of <code style="font-family:'Courier New',monospace;">&lt;a&gt;</code> on line 2; <code style="font-family:'Courier New',monospace;">src</code> instead of <code style="font-family:'Courier New',monospace;">href</code> on line 3; and <code style="font-family:'Courier New',monospace;">href</code> instead of <code style="font-family:'Courier New',monospace;">src</code> on the <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> on line 5. None of these would work as written.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SUMMARY
+============================================================ -->
+<div>
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:16pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">&#10003;</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">Summary</div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;">Great work &mdash; you have completed the pre-learning for HTML Links! Here is a quick reference of every concept covered:</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-bottom:16px;">
+    <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:14px 16px;">
+      <div style="font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#C62828;margin-bottom:4px;">&lt;a&gt; ... &lt;/a&gt;</div>
+      <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;">The <strong>anchor tag</strong> that creates a hyperlink. Needs a closing tag &mdash; unlike &lt;img&gt;</div>
+    </div>
+    <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:14px 16px;">
+      <div style="font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#C62828;margin-bottom:4px;">href="..."</div>
+      <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;">The <strong>destination</strong> of the link. Short for <em>hypertext reference</em></div>
+    </div>
+    <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:14px 16px;">
+      <div style="font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#C62828;margin-bottom:4px;">Internal link</div>
+      <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;">Links within the <strong>same website</strong>. Use just the filename: <code style="font-family:'Courier New',monospace;">about.html</code></div>
+    </div>
+    <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:14px 16px;">
+      <div style="font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#C62828;margin-bottom:4px;">External link</div>
+      <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;">Links to a <strong>different website</strong>. Needs the full URL with <code style="font-family:'Courier New',monospace;">https://</code></div>
+    </div>
+    <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:14px 16px;">
+      <div style="font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#C62828;margin-bottom:4px;">target="_blank"</div>
+      <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;">Opens the link in a <strong>new browser tab</strong>. Often used on external links</div>
+    </div>
+    <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:14px 16px;">
+      <div style="font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#C62828;margin-bottom:4px;">Graphical link</div>
+      <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;">An <strong>image inside an anchor tag</strong>. The whole image becomes clickable</div>
+    </div>
+    <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:14px 16px;">
+      <div style="font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#C62828;margin-bottom:4px;">Nesting</div>
+      <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;">Placing one tag <strong>inside</strong> another. A graphical link nests <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> inside <code style="font-family:'Courier New',monospace;">&lt;a&gt;</code></div>
+    </div>
+    <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:14px 16px;">
+      <div style="font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#C62828;margin-bottom:4px;">href vs src</div>
+      <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;"><code style="font-family:'Courier New',monospace;">href</code> = link destination (<code style="font-family:'Courier New',monospace;">&lt;a&gt;</code> tag). <code style="font-family:'Courier New',monospace;">src</code> = image file (<code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> tag). Never mix them up!</div>
+    </div>
+  </div>
+
+  <div style="border-left:4px solid #007BA6;background:#e3f2fd;padding:14px 18px;border-radius:0 6px 6px 0;margin:14px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">In your lesson you will...</div>
+    <ul style="font-family:'Lato',sans-serif;font-size:14pt;color:#0d47a1;line-height:1.8;padding-left:1.4em;margin:0;">
+      <li>Add internal links to connect pages in your own website</li>
+      <li>Add external links to BBC News, Wikipedia or another site that opens in a new tab</li>
+      <li>Create a graphical link using your school logo image</li>
+      <li>Build a simple navigation bar using a list of links</li>
+    </ul>
+  </div>
+
+  <div style="border-left:4px solid #00796B;background:#e8f5e9;padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;font-style:italic;color:#00796B;line-height:1.6;margin:0;">Well done for completing the pre-learning! Come to your lesson ready to talk about the difference between internal and external links &mdash; and think about where you see graphical links on websites you use every day.</p>
+  </div>
+</div>
+
+  </div><!-- /padding -->
+</div><!-- /max-width -->
+
+<script>
+// ─── Match-the-definition (Section 1) ─────────────────────────────────────
+function checkMatch1() {
+  var rows = document.querySelectorAll('#match1 .match-row');
+  var allCorrect = true;
+  rows.forEach(function(row) {
+    var sel = row.querySelector('.match-select');
+    var correct = sel.getAttribute('data-answer');
+    if (sel.value === correct) {
+      row.classList.remove('wrong'); row.classList.add('correct');
+    } else {
+      row.classList.remove('correct'); row.classList.add('wrong');
+      allCorrect = false;
+    }
+  });
+  var res = document.getElementById('match1-result');
+  res.style.display = 'block';
+  if (allCorrect) {
+    res.className = 'match-result fb fb-ok';
+    res.innerHTML = '&#10003; <strong>All correct!</strong> &lt;a&gt; is the anchor tag &bull; href is short for hypertext reference &bull; the href value is the destination filename/URL &bull; link text is what the visitor clicks on the page.';
+  } else {
+    res.className = 'match-result fb fb-bad';
+    res.innerHTML = '&#10007; Not quite &mdash; one or more definitions are wrong. Check the ones highlighted in red and try again. Remember: <code style="font-family:'Courier New',monospace;">href</code> is the <em>attribute name</em>, while the href <em>value</em> is the actual filename or web address.';
+  }
+}
+
+// ─── Generic drag-and-drop engine ─────────────────────────────────────────
+var currentDrag = null;
+document.addEventListener('dragstart', function(e) {
+  if (e.target.classList.contains('drag-chip')) {
+    currentDrag = e.target;
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', e.target.id);
+  }
+});
+document.addEventListener('dragover', function(e) {
+  if (e.target.classList.contains('drop-zone') || e.target.classList.contains('drag-bank')) {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    if (e.target.classList.contains('drop-zone')) e.target.classList.add('drag-over');
+  }
+});
+document.addEventListener('dragleave', function(e) {
+  if (e.target.classList.contains('drop-zone')) e.target.classList.remove('drag-over');
+});
+document.addEventListener('drop', function(e) {
+  e.preventDefault();
+  var id = e.dataTransfer.getData('text/plain');
+  var chip = document.getElementById(id);
+  if (!chip) return;
+  var target = e.target;
+  if (target.classList.contains('drop-zone')) {
+    target.classList.remove('drag-over', 'correct', 'wrong');
+    // If zone already had a chip, return it to bank
+    var prev = target.getAttribute('data-chip');
+    if (prev) {
+      var prevChip = document.getElementById(prev);
+      if (prevChip) prevChip.parentNode === target ? target.removeChild(prevChip) : null;
+      // put prev chip back to its original bank
+    }
+    // Move chip to zone
+    var bank = chip.parentNode;
+    bank.removeChild(chip);
+    target.innerHTML = '';
+    target.appendChild(chip);
+    target.setAttribute('data-chip', id);
+    chip.draggable = true;
+  } else if (target.classList.contains('drag-bank') || target.classList.contains('drag-chip')) {
+    // Drop back to a bank
+    var bank2 = target.classList.contains('drag-bank') ? target : target.parentNode;
+    chip.parentNode.removeChild(chip);
+    bank2.appendChild(chip);
+  }
+});
+
+// ─── Section 2: Build the link ────────────────────────────────────────────
+function checkDrag2() {
+  var z1 = (document.getElementById('dz1').textContent||'').trim();
+  var z2 = (document.getElementById('dz2').textContent||'').trim();
+  var z3 = (document.getElementById('dz3').textContent||'').trim();
+  var correct = (z1 === 'href' || z1 === 'href') &&
+                (z2 === 'gallery.html') &&
+                (z3 === 'View Gallery');
+  var r = document.getElementById('drag2-result');
+  r.style.display = 'block';
+  if (correct) {
+    r.className = 'drag-result fb fb-ok';
+    r.innerHTML = '&#10003; <strong>Correct!</strong> <code style="font-family:'Courier New',monospace;">&lt;a href="gallery.html"&gt;View Gallery&lt;/a&gt;</code> &mdash; The attribute is <code>href</code>, the value is the filename, and &ldquo;View Gallery&rdquo; is the clickable link text.';
+  } else {
+    r.className = 'drag-result fb fb-bad';
+    var hints = [];
+    if (z1 !== 'href') hints.push('Gap 1 should be the attribute name: <code>href</code>');
+    if (z2 !== 'gallery.html') hints.push('Gap 2 should be the filename: <code>gallery.html</code>');
+    if (z3 !== 'View Gallery') hints.push('Gap 3 should be the link text: <code>View Gallery</code>');
+    r.innerHTML = '&#10007; Not quite. ' + hints.join('. ') + '. Try rearranging the chips!';
+  }
+}
+
+// ─── Section 3: Sort internal / external ─────────────────────────────────
+var INTERNAL_ANSWERS = ['home.html', 'menu.html', 'contact.html'];
+var EXTERNAL_ANSWERS = ['https://www.google.com', 'https://www.bbc.co.uk', 'https://www.youtube.com'];
+
+function getZoneTexts(id) {
+  var zone = document.getElementById(id);
+  var chips = zone.querySelectorAll('.drag-chip');
+  var texts = [];
+  chips.forEach(function(c) { texts.push(c.textContent.trim()); });
+  return texts;
+}
+
+function checkSort3() {
+  var internal = getZoneTexts('sort-internal');
+  var external = getZoneTexts('sort-external');
+  var total = internal.length + external.length;
+  if (total < 6) {
+    var r = document.getElementById('sort3-result');
+    r.style.display = 'block';
+    r.className = 'drag-result fb fb-bad';
+    r.innerHTML = '&#10007; You haven&rsquo;t sorted all the chips yet &mdash; there are 6 in total. Drag all of them into one of the two columns first, then check again.';
+    return;
+  }
+  var iCorrect = INTERNAL_ANSWERS.every(function(v){ return internal.indexOf(v) !== -1; }) && internal.length === 3;
+  var eCorrect = EXTERNAL_ANSWERS.every(function(v){ return external.indexOf(v) !== -1; }) && external.length === 3;
+  var r = document.getElementById('sort3-result');
+  r.style.display = 'block';
+  if (iCorrect && eCorrect) {
+    r.className = 'drag-result fb fb-ok';
+    r.innerHTML = '&#10003; <strong>Perfect!</strong> Internal links use just a <strong>filename</strong> (e.g. <code>home.html</code>) because the pages are in the same folder. External links use a <strong>full URL starting with https://</strong> because the destination is on a completely different server.';
+  } else {
+    r.className = 'drag-result fb fb-bad';
+    var wrong = [];
+    internal.forEach(function(v){ if(EXTERNAL_ANSWERS.indexOf(v) !== -1) wrong.push('<code>' + v + '</code> should be External'); });
+    external.forEach(function(v){ if(INTERNAL_ANSWERS.indexOf(v) !== -1) wrong.push('<code>' + v + '</code> should be Internal'); });
+    r.innerHTML = '&#10007; Not quite. ' + (wrong.length ? wrong.join('; ') + '. ' : '') + 'Remember: if it starts with <code>https://</code> it is External; if it is just a filename it is Internal.';
+  }
+}
+
+// ─── Section 4: Build graphical link ─────────────────────────────────────
+function getZoneText(id) {
+  var z = document.getElementById(id);
+  var c = z.querySelector('.drag-chip');
+  return c ? c.textContent.trim() : z.textContent.trim().replace(/_/g,'').trim();
+}
+
+function checkGfx4() {
+  var z1 = getZoneText('gdz1');
+  var z2 = getZoneText('gdz2');
+  var z3 = getZoneText('gdz3');
+  var z4 = getZoneText('gdz4');
+  var z5 = getZoneText('gdz5');
+  var correct = (z1.indexOf('<a>') !== -1 || z1 === '<a>') &&
+                z2.indexOf('home.html') !== -1 &&
+                (z3.indexOf('<img>') !== -1 || z3 === '<img>') &&
+                z4.indexOf('logo.png') !== -1 &&
+                (z5.indexOf('</a>') !== -1 || z5 === '</a>');
+  var r = document.getElementById('gfx4-result');
+  r.style.display = 'block';
+  if (correct) {
+    r.className = 'drag-result fb fb-ok';
+    r.innerHTML = '&#10003; <strong>Correct!</strong> The pattern is: <code>&lt;a href="home.html"&gt;</code> opens the link, the <code>&lt;img&gt;</code> tag is nested inside, and <code>&lt;/a&gt;</code> closes the link. The image becomes the clickable part.';
+  } else {
+    var hints = [];
+    if (!z1.includes('<a>')) hints.push('Gap 1: opening anchor tag <code>&lt;a&gt;</code>');
+    if (!z2.includes('home.html')) hints.push('Gap 2: destination <code>home.html</code>');
+    if (!z3.includes('<img>')) hints.push('Gap 3: image tag <code>&lt;img&gt;</code>');
+    if (!z4.includes('logo.png')) hints.push('Gap 4: image filename <code>logo.png</code>');
+    if (!z5.includes('</a>')) hints.push('Gap 5: closing tag <code>&lt;/a&gt;</code>');
+    r.className = 'drag-result fb fb-bad';
+    r.innerHTML = '&#10007; Not quite. Check: ' + hints.join('; ') + '.';
+  }
+}
+</script>
+</body>
+</html>
